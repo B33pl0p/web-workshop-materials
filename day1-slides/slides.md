@@ -462,20 +462,12 @@ Forms let users **send data** — logins, contact messages, search bars.
 | `date` | Date picker |
 | `file` | File upload |
 
-<v-click>
-
 **Key attributes:**
 - `placeholder` — hint text inside the field
 - `required` — browser blocks submission if empty
 - `id` + `for` — links `<label>` to `<input>` (important for accessibility!)
 
-</v-click>
-
-<v-click>
-
 > 🔍 **Try it:** Add `required` to a field and submit the empty form. What does the browser do?
-
-</v-click>
 
 ---
 layout: section
@@ -517,7 +509,7 @@ layout: section
 
 # CSS Selectors
 
-```css {all|1-3|5-8|10-12|14-16|all}
+```css
 /* Element — targets ALL <p> tags */
 p {
   color: #333333;
