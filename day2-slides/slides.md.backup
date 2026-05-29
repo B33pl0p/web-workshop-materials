@@ -1,0 +1,1144 @@
+---
+theme: default
+title: "Day 2 — JavaScript Basics"
+info: |
+  Web Development Workshop — Session 2 (Full Day, 4 hrs)
+  Add interactivity and personalization to the portfolio website
+highlighter: shiki
+head:
+  - '<script src="/script.js" defer></script>'
+lineNumbers: false
+drawings:
+  persist: false
+transition: slide-left
+mdc: true
+---
+
+# Web Development Workshop
+## Day 2 — JavaScript Basics
+
+**Session 2 · Full Day · 4 Hours**
+
+*Goal: make your portfolio interactive and editable with JavaScript*
+
+<!--
+Today is the first time students make the page do something.
+Keep everything concrete: click, change text, toggle class, react to user actions.
+-->
+
+---
+layout: center
+---
+
+# What We'll Cover Today
+
+<v-clicks>
+
+- ⚡ **What JavaScript is** — behavior on the web
+- 📦 **Variables** — storing values
+- 🧩 **Functions** — reusable blocks of code
+- 🚦 **Conditions** — making decisions with `if` / `else`
+- 📚 **Arrays & Objects** — storing multiple values and profile data
+- 🌀 **Loops** — repeating work without copy-paste
+- 🌳 **The DOM** — JavaScript talking to HTML
+- 👆 **Events** — clicks, typing, submitting forms
+- 🛠️ **Portfolio Feature** — let students change their own content
+
+</v-clicks>
+
+<br>
+
+<v-click>
+
+🏁 **Milestone:** your portfolio has at least one interactive feature and one part of the content can be changed by JavaScript.
+
+</v-click>
+
+---
+layout: section
+---
+
+# Part 1
+## What Is JavaScript?
+
+---
+
+# The 3 Parts of a Webpage
+
+<v-clicks>
+
+- **HTML** = structure
+- **CSS** = styling
+- **JavaScript** = behavior
+
+</v-clicks>
+
+<v-click>
+
+> Simple analogy: HTML is the skeleton, CSS is the skin and clothes, JavaScript is the muscles that make it move.
+
+</v-click>
+
+---
+
+# What JavaScript Does
+
+JavaScript adds **interactivity** to websites.
+
+<v-clicks>
+
+- Show a message when a button is clicked
+- Change text on the page
+- Validate a form
+- Open and close menus
+- Toggle dark mode
+- React when the user types, scrolls, or presses a key
+
+</v-clicks>
+
+<v-click>
+
+It runs directly in the **browser**, so the page can respond immediately.
+
+</v-click>
+
+---
+
+# Browser Exercise: First Click
+
+Open a simple HTML page and try this in the browser console:
+
+```js
+alert("JavaScript is working!");
+```
+
+<v-clicks>
+
+- Open DevTools with `F12`
+- Go to the Console tab
+- Paste the code and press Enter
+- Notice how the browser responds right away
+
+</v-clicks>
+
+---
+layout: section
+---
+
+# Part 2
+## Variables, Functions, Conditions
+
+---
+
+# Variables = Boxes That Store Data
+
+Use variables to store values your program needs.
+
+| Keyword | Use case | Can change later? |
+|---------|----------|-------------------|
+| `const` | value should stay the same | No |
+| `let` | value may change | Yes |
+| `var` | old style, avoid it | Yes |
+
+<v-click>
+
+```js
+const name = "Hari";
+let age = 20;
+
+age = 21;
+```
+
+</v-click>
+
+<v-click>
+
+> Best practice: use `const` by default. Switch to `let` only when the value needs to change.
+
+</v-click>
+
+---
+
+# Browser Exercise: Edit a Value
+
+Try changing these values in your own code:
+
+```js
+const name = "Your Name";
+let score = 10;
+
+score = 15;
+console.log(name, score);
+```
+
+<v-clicks>
+
+- Change the name to your own name
+- Change the score to another number
+- Add one more variable for your city or role
+
+</v-clicks>
+
+---
+
+# Strings and Template Literals
+
+Text is often stored in strings.
+
+```js
+const name = "Hari";
+const message = `Hello, ${name}!`;
+```
+
+<v-clicks>
+
+- Strings are written inside quotes
+- Backticks let you insert variables with `${}`
+- Template literals are great for greetings and dynamic text
+
+</v-clicks>
+
+---
+
+# Arrays = Lists of Values
+
+An array stores multiple items in one variable.
+
+```js
+const skills = ["HTML", "CSS", "JavaScript"];
+const projects = ["Portfolio", "Calculator", "Blog"];
+```
+
+<v-clicks>
+
+- Arrays use square brackets `[]`
+- Each item has a position called an **index**
+- The first item is at index `0`
+
+</v-clicks>
+
+---
+
+# Objects = Group Related Data
+
+Use objects when values belong together.
+
+```js
+const profile = {
+  name: "Hari",
+  role: "Frontend Developer",
+  city: "Kathmandu"
+};
+```
+
+<v-clicks>
+
+- Objects use curly braces `{}`
+- Each piece of data is a **property**
+- `profile.name` gets the name value
+
+</v-clicks>
+
+---
+
+# Browser Exercise: Edit an Object
+
+Try changing the properties in this object.
+
+```js
+const profile = {
+  name: "Your Name",
+  role: "Frontend Learner",
+  city: "Your City"
+};
+
+console.log(profile.name);
+console.log(profile.role);
+console.log(profile.city);
+```
+
+<v-clicks>
+
+- Change the `name`, `role`, and `city` values
+- Add one more property like `hobby` or `favoriteColor`
+- Print the new property with `console.log()`
+
+</v-clicks>
+
+---
+
+# Loops = Repeat Work
+
+If you want to do something again and again, use a loop.
+
+```js
+const skills = ["HTML", "CSS", "JavaScript"];
+
+skills.forEach(function(skill) {
+  console.log(skill);
+});
+```
+
+<v-clicks>
+
+- `forEach()` runs once for each item in the array
+- Great for showing lists on the page
+- Helps avoid repeating the same code three times
+
+</v-clicks>
+
+---
+
+# Browser Exercise: Render a Skill List
+
+Use a loop to print each skill in the console.
+
+```js
+const skills = ["HTML", "CSS", "JavaScript"];
+
+skills.forEach(function(skill) {
+  console.log("I know " + skill);
+});
+```
+
+<v-clicks>
+
+- Add one more skill to the array
+- Replace `console.log()` with your own message
+- Try `for...of` after this and compare the result
+
+</v-clicks>
+
+---
+
+# Other Loop Types
+
+There are a few common loop patterns you should recognize:
+
+| Loop type | Best for |
+|-----------|----------|
+| `for` | repeating a known number of times |
+| `while` | repeating until a condition changes |
+| `for...of` | going through items in an array |
+| `forEach()` | doing something for each item in an array |
+
+<v-click>
+
+> For beginners, `forEach()` and `for...of` are often the easiest to read.
+
+</v-click>
+
+---
+
+# Loop Examples
+
+```js
+// for: count from 1 to 3
+for (let i = 1; i <= 3; i++) {
+  console.log(i);
+}
+
+// while: keep going while a condition is true
+let count = 1;
+while (count <= 3) {
+  console.log(count);
+  count++;
+}
+
+// for...of: loop through array items
+const tools = ["HTML", "CSS", "JavaScript"];
+for (const tool of tools) {
+  console.log(tool);
+}
+```
+
+<v-clicks>
+
+- `for` is useful when you know how many times to repeat
+- `while` is useful when you want to keep checking a condition
+- `for...of` is a clean way to walk through arrays
+
+</v-clicks>
+
+---
+
+# Common Data Types
+
+```js
+const username = "Hari";   // string
+const score = 25;           // number
+const isLoggedIn = true;    // boolean
+let selectedTheme;          // undefined
+```
+
+<v-clicks>
+
+- **String** = text in quotes
+- **Number** = numeric value
+- **Boolean** = `true` or `false`
+- **Undefined** = declared, but no value yet
+
+</v-clicks>
+
+---
+
+# Debugging With `console.log()`
+
+When code behaves strangely, print values to the console.
+
+```js
+const name = "Hari";
+console.log(name);
+```
+
+<v-clicks>
+
+- `console.log()` shows values in the browser console
+- It helps you understand what your code is doing
+- Beginners should use it often while learning
+
+</v-clicks>
+
+---
+
+# Functions = Reusable Code
+
+When you need to do the same task more than once, put it in a function.
+
+```js
+function greet(name) {
+  alert("Hello, " + name + "!");
+}
+
+greet("Hari");
+greet("Asha");
+```
+
+<v-clicks>
+
+- `name` is a **parameter**
+- `greet("Hari")` is a **function call**
+- One function can be reused with different inputs
+
+</v-clicks>
+
+---
+
+# Browser Exercise: Write Your Own Function
+
+Try making a function that greets a student.
+
+```js
+function greetStudent(name) {
+  alert("Hello, " + name + "!");
+}
+
+greetStudent("Asha");
+greetStudent("Ravi");
+```
+
+<v-clicks>
+
+- Change the function name to something of your choice
+- Replace the names in the calls with student names
+- Try making the message say something different
+
+</v-clicks>
+
+---
+
+# Returning a Value
+
+Some functions do work and **send a value back** using `return`.
+
+```js
+function add(a, b) {
+  return a + b;
+}
+
+const result = add(3, 5);
+console.log(result);
+```
+
+<v-click>
+
+`result` becomes `8`.
+
+</v-click>
+
+---
+
+# Conditions = Making Decisions
+
+Use `if` / `else` when code should behave differently in different situations.
+
+```js
+const score = 75;
+
+if (score >= 50) {
+  console.log("Passed!");
+} else {
+  console.log("Failed.");
+}
+```
+
+<v-clicks>
+
+- Conditions let code choose between different paths
+- The part inside the parentheses must be `true` or `false`
+- Comparisons are how we create those `true` / `false` values
+
+</v-clicks>
+
+---
+
+# `==` vs `===`
+
+This is one of the most important JavaScript differences for beginners.
+
+| Operator | Meaning | What it checks |
+|----------|---------|----------------|
+| `==` | loose equality | values after type conversion |
+| `===` | strict equality | values and types exactly |
+
+<v-click>
+
+```js
+console.log(5 == "5");   // true
+console.log(5 === "5");  // false
+```
+
+</v-click>
+
+<v-click>
+
+> Use `===` in almost all beginner code. It is safer and easier to reason about.
+
+</v-click>
+
+---
+
+# Browser Exercise: Compare Values
+
+Open the console and test these yourself.
+
+```js
+console.log(0 == false);
+console.log(0 === false);
+console.log("5" == 5);
+console.log("5" === 5);
+```
+
+<v-clicks>
+
+- Predict the result before pressing Enter
+- Write down which ones are `true` and which are `false`
+- Change the values and test more examples
+
+</v-clicks>
+
+---
+
+# Comparison Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `==` | loosely equal |
+| `===` | exactly equal |
+| `!==` | not equal |
+| `>` | greater than |
+| `<` | less than |
+| `>=` | greater than or equal |
+| `<=` | less than or equal |
+
+<v-click>
+
+> Prefer `===` over `==` for beginners. It is more predictable and avoids confusing type conversion.
+
+</v-click>
+
+---
+layout: section
+---
+
+# Part 3
+## The DOM
+
+---
+
+# What Is the DOM?
+
+**DOM** stands for **Document Object Model**.
+
+<v-clicks>
+
+- When the browser loads HTML, it builds a tree of elements
+- JavaScript can use that tree to find and change things
+- That live tree is called the DOM
+
+</v-clicks>
+
+<v-click>
+
+> Think of the DOM as a live map of your webpage that JavaScript can read and edit.
+
+</v-click>
+
+---
+
+# JavaScript Can Talk to HTML
+
+With the DOM, JavaScript can:
+
+<v-clicks>
+
+- **Find** elements
+- **Change** text
+- **Change** styles
+- **Add or remove classes**
+- **React** to user actions
+
+</v-clicks>
+
+---
+
+# Selecting Elements
+
+`querySelector()` is usually the best first choice because it can target classes, ids, tags, and nested elements.
+
+```js
+const heroName = document.querySelector(".hero-content h1");
+const heroTagline = document.querySelector(".hero-tagline");
+const contactLink = document.querySelector('a[href="#contact"]');
+```
+
+<v-clicks>
+
+- `querySelector()` uses CSS selector syntax
+- It can find elements by class, id, tag, attribute, or a combination of selectors
+- It works well with real HTML like your portfolio structure
+
+</v-clicks>
+
+<v-click>
+
+> `querySelectorAll()` is the next tool to learn when you want more than one matching element.
+
+</v-click>
+
+---
+
+# Updating Content
+
+```js
+heroName.textContent = "Welcome to My Portfolio!";
+heroTagline.textContent = "I build things for the web.";
+contactLink.textContent = "Get in touch";
+```
+
+<v-clicks>
+
+- `querySelector()` gives you the right element to update
+- `textContent` changes plain text safely
+- Keep using `innerHTML` only when you truly need to insert HTML
+
+</v-clicks>
+
+<v-click>
+
+> For beginners: prefer `textContent` unless you specifically need to insert HTML.
+
+</v-click>
+
+---
+
+# Changing Visual Style
+
+Once you can select an element, you can also change how it looks.
+
+```js
+document.querySelector(".hero-content h1").style.fontSize = "clamp(2.5rem, 6vw, 4.5rem)";
+document.querySelector(".hero-content h1").style.fontFamily = "Georgia, serif";
+document.querySelector(".hero-tagline").style.color = "#475569";
+document.querySelector(".hero").style.backgroundColor = "#f8fafc";
+```
+
+<v-clicks>
+
+- `fontSize` changes the text size
+- `fontFamily` changes the font
+- `color` changes text color
+- `backgroundColor` changes the background color
+
+</v-clicks>
+
+<v-click>
+
+> Use camelCase for style properties: `backgroundColor`, not `bgcolor`.
+
+</v-click>
+
+---
+
+# Browser Exercise: Style Your Hero Section
+
+Try making the hero section match your own design.
+
+```js
+const heroTitle = document.querySelector(".hero-content h1");
+const heroTagline = document.querySelector(".hero-tagline");
+const heroSection = document.querySelector(".hero");
+
+heroTitle.style.fontSize = "3.5rem";
+heroTitle.style.fontFamily = "Georgia, serif";
+heroTitle.style.color = "#0f172a";
+heroTagline.style.color = "#475569";
+heroSection.style.backgroundColor = "#f8fafc";
+```
+
+<v-clicks>
+
+- Change the font size and see how the layout feels
+- Pick a font that matches the mood of the portfolio
+- Try changing the background color of the hero section
+
+</v-clicks>
+
+---
+
+# Browser Exercise: Change the Portfolio Text
+
+Try updating visible text on the page.
+
+```js
+document.querySelector(".hero-content h1").textContent = "Your Name";
+document.querySelector(".hero-tagline").textContent = "I build things for the web.";
+document.querySelector("#aboutText").textContent = "I am learning JavaScript step by step.";
+```
+
+<v-clicks>
+
+- Change the words to match your own profile
+- Try targeting a class, a tag, and an id with the same pattern
+- Refresh the page and see what changes
+
+</v-clicks>
+
+
+---
+layout: section
+---
+
+# Part 4
+## Events and Event Listeners
+
+---
+
+# What Is an Event?
+
+An **event** is something the user does on the page (clicks, types, moves the mouse, etc.).
+
+---
+
+# Your Project Setup
+
+Create a folder with these three files:
+
+```
+my-portfolio/
+  ├── index.html
+  ├── style.css
+  └── script.js
+```
+
+---
+
+# Step 1: Complete HTML Example
+
+Here's a complete `index.html` with buttons and the script tag:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Biplop Giri</h1>
+      <p class="hero-tagline">I build things for the web.</p>
+      
+      <!-- Add these buttons -->
+      <button id="colorBtn">Change Color</button>
+      <button id="alertBtn">Show Alert</button>
+      <button id="hoverBtn">Hover Me</button>
+    </div>
+  </section>
+
+  <!-- Important: script tag goes at the bottom, before closing body -->
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+The `<script src="script.js"></script>` tag loads your JavaScript file. Put it **before** `</body>` so HTML loads first.
+
+---
+
+# The Pattern You’ll Use
+
+```js
+element.addEventListener("event", function (ev) {
+  // code to run when event happens
+});
+```
+
+`element` is a DOM node (found with `querySelector`) and `event` can be `click`, `mouseover`, `mouseout`, `input`, etc.
+
+Brief recap — common events:
+
+- `click` — user clicks an element
+- `mouseover` / `mouseout` — mouse enters or leaves an element
+- `input` — user types into a form control
+- `load` / `DOMContentLoaded` — page or DOM finished loading
+
+Why the earlier long explanation was shortened: I condensed the conceptual text to give students an immediate, hands-on pathway (add buttons and use `script.js`) — the concise recap above preserves the key event types while keeping the slide focused on practical exercises.
+
+---
+
+# Example `script.js` (click and hover)
+
+```js
+// public/script.js
+const colorBtn = document.querySelector('#colorBtn');
+const alertBtn = document.querySelector('#alertBtn');
+const hero = document.querySelector('.hero');
+
+// Click: change background color
+colorBtn.addEventListener('click', () => {
+  hero.style.backgroundColor = hero.style.backgroundColor === 'rgb(248,250,252)' ? '#fff' : '#f8fafc';
+});
+
+// Click: show an alert
+alertBtn.addEventListener('click', () => {
+  alert('Hello — this is your portfolio!');
+});
+
+// Hover: temporarily change title color
+const heroTitle = document.querySelector('.hero-content h1');
+heroTitle.addEventListener('mouseover', () => {
+  heroTitle.style.color = '#b91c1c';
+});
+heroTitle.addEventListener('mouseout', () => {
+  heroTitle.style.color = '';
+});
+```
+
+---
+
+# Why use `script.js`?
+
+- Keeps JavaScript separate from HTML
+- Easier to test and reuse code
+- Slidev already serves `public/script.js` when referenced in frontmatter
+
+---
+
+# Exercises: Events for Beginners
+
+<v-clicks>
+
+- Add the two buttons to your HTML and save `public/script.js` with the example code
+- Change the `click` handler to toggle a CSS class instead of directly setting `style`
+- Replace the `alert()` with a DOM update (e.g. show a banner message)
+- Add another button that increases a counter displayed on the page
+
+</v-clicks>
+
+---
+
+# Why `addEventListener()`?
+
+<v-clicks>
+
+- Keeps HTML and JavaScript separate
+- Lets you attach multiple listeners to one element
+- Gives you a consistent pattern you will use in real projects
+
+</v-clicks>
+
+<v-click>
+
+> This is better practice than putting JavaScript directly inside HTML attributes like `onclick`.
+
+</v-click>
+
+---
+layout: section
+---
+
+# Part 5
+## Build One Interactive Feature
+
+---
+
+# Example: Dark Mode Toggle
+
+This is a great beginner project because it connects HTML, CSS, and JavaScript in one simple feature.
+
+<v-click>
+
+It is also easy to extend: change colors, change text, and add a button label swap.
+
+</v-click>
+
+---
+
+# HTML + CSS
+
+```html
+<button id="themeBtn">Toggle Dark Mode</button>
+```
+
+```css
+.dark {
+  background-color: #111;
+  color: #fff;
+}
+```
+
+---
+
+# Quick: Scope, Functions & Events
+
+Understanding scope, how to write functions, and how events connect JS to the page is essential.
+
+<v-clicks>
+
+- **Scope:** `let` and `const` are block-scoped; variables declared inside `{}` are not visible outside.
+- **Hoisting:** `var` is hoisted (avoid it); `let`/`const` are not accessible before declaration.
+- **Functions:** declarations, expressions, and arrow functions — all can be used to encapsulate logic.
+
+</v-clicks>
+
+---
+
+# Functions — reusable code blocks
+
+```js
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+const shout = (s) => s.toUpperCase();
+
+console.log(greet('Anita'));
+```
+
+<v-clicks>
+
+- Functions take parameters and return values.
+- Arrow functions are concise and capture `this` differently.
+- Use `const fn = () => {}` for function expressions to avoid accidental reassignments.
+
+</v-clicks>
+
+---
+
+# Events — make the page respond
+
+Example: listen for a button click and update the page
+
+```js
+document.querySelector('#saveBtn').addEventListener('click', () => {
+  const name = document.querySelector('#name').value;
+  document.querySelector('#heroName').textContent = name;
+});
+```
+
+<v-clicks>
+
+- `addEventListener` connects a DOM event to a function.
+- Read values from form inputs and update DOM elements.
+- Always test in DevTools and use `console.log()` to inspect values.
+
+</v-clicks>
+
+---
+
+# Debugging tips
+
+<v-clicks>
+
+- Open DevTools → Console to see `console.log` output.
+- Use the Elements panel to inspect and change DOM live.
+- If something doesn't update, check selectors and event wiring first.
+
+</v-clicks>
+
+---
+
+# Arrays = Lists of Values
+
+---
+
+# JavaScript for Dark Mode
+
+```js
+const btn = document.querySelector("#themeBtn");
+
+btn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+});
+```
+
+<v-clicks>
+
+- Find the button
+- Listen for a click
+- Toggle the `dark` class on the `body`
+- CSS takes care of the visual change
+
+</v-clicks>
+
+---
+
+# Another Beginner-Friendly Prompt
+
+Instead of giving starter code, use AI with a clear prompt.
+
+```text
+You are a beginner-friendly JavaScript teacher.
+
+I already have a portfolio website made with HTML and CSS.
+Help me add one interactive feature using plain JavaScript.
+
+Please create a simple dark mode toggle feature with:
+- the HTML button
+- the CSS class for dark mode
+- the JavaScript using addEventListener
+
+Explain each line in simple beginner language.
+Do not use any frameworks.
+Keep everything small and easy to understand.
+```
+
+<v-click>
+
+You can reuse the same style of prompt for changing hero text, about text, project cards, or a contact form message.
+
+</v-click>
+
+---
+
+# Portfolio Content Challenge
+
+Students should change at least one visible part of the portfolio by themselves.
+
+<v-clicks>
+
+- Update the hero name
+- Update the hero tagline
+- Replace the about paragraph with their own bio
+- Add one project title and short description
+- Change a button label or section heading
+
+</v-clicks>
+
+<v-click>
+
+> If they can change visible text on the page, they have understood the core idea of DOM manipulation.
+
+</v-click>
+
+---
+
+# Quick Practice Ideas
+
+<v-clicks>
+
+1. **Click counter** — count how many times a button is clicked
+2. **Name greeter** — input + button that says hello
+3. **Show / hide section** — reveal or hide part of the page
+4. **Color changer** — change the hero background color
+5. **Profile editor** — buttons that replace name, role, and about text
+6. **Project loader** — render project cards from an array
+
+</v-clicks>
+
+<v-click>
+
+Pick one. Finish it before the end of class.
+
+</v-click>
+
+---
+layout: center
+---
+
+# 🏁 Day 2 Milestone Checklist
+
+<v-clicks>
+
+- ✅ You can explain what JavaScript does in the browser
+- ✅ You used `const` and `let`
+- ✅ You wrote or read a function
+- ✅ You used `if` / `else`
+- ✅ You stored data in an array or object
+- ✅ You selected an element from the DOM
+- ✅ You responded to an event with `addEventListener()`
+- ✅ Your portfolio changes some visible content with JavaScript
+- ✅ Your portfolio has at least one interactive feature
+
+</v-clicks>
+
+---
+
+# Key Takeaways
+
+<v-clicks>
+
+- JavaScript makes websites interactive
+- Variables store data
+- Functions help you reuse code
+- Conditions help code make decisions
+- Arrays and objects help organize portfolio data
+- The DOM is JavaScript’s way to work with HTML
+- Event listeners let your page react to users
+- You can use JavaScript to change visible content, not just colors and buttons
+
+</v-clicks>
+
+---
+layout: center
+---
+
+# What’s Next?
+
+**Today:** HTML + CSS + JavaScript are now working together.
+
+<br>
+
+**Next session:** Git and GitHub  
+Track changes, commit work, and push your portfolio online.
+
+---
+layout: center
+class: text-center
+---
+
+# Great Work Today
+
+You made your site do something.  
+That is the moment a static page becomes an interactive product.
+
+<br>
+
+**Questions?**
+
+<br>
+
+*See you in Session 3 — Git and GitHub!*

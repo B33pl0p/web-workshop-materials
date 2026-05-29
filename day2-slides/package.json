@@ -1,0 +1,14 @@
+{
+  "name": "day2-slides",
+  "version": "1.0.0",
+  "description": "Day 2 JavaScript workshop slides",
+  "scripts": {
+    "dev": "slidev slides.md",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.15.2",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}

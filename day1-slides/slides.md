@@ -5,6 +5,8 @@ info: |
   Web Development Workshop — Session 1 (Full Day, 4 hrs)
   Building a personal portfolio website
 highlighter: shiki
+head:
+  - '<script src="/script.js" defer></script>'
 lineNumbers: false
 drawings:
   persist: false
