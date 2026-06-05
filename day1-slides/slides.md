@@ -21,11 +21,6 @@ mdc: true
 
 *Project: Personal Portfolio Website*
 
-<!--
-Welcome everyone! Today is our first full 4-hour session.
-By the end, your portfolio homepage will be styled and responsive.
--->
-
 ---
 layout: center
 ---
@@ -75,10 +70,6 @@ Think of the web like **sending a letter** ✉️
 
 </v-clicks>
 
-<!--
-This analogy really resonates with beginners — tie back to it throughout the lesson.
--->
-
 ---
 
 # What Happens When You Type a URL?
@@ -99,10 +90,6 @@ This analogy really resonates with beginners — tie back to it throughout the l
 > All of this happens in **milliseconds** 🚀
 
 </v-click>
-
-<!--
-Tip: Open DevTools → Network tab → reload any page. Students can watch requests fly by in real time!
--->
 
 ---
 

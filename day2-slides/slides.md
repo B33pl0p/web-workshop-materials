@@ -21,11 +21,6 @@ mdc: true
 
 *Goal: make your portfolio interactive and editable with JavaScript*
 
-<!--
-Today is the first time students make the page do something.
-Keep everything concrete: click, change text, toggle class, react to user actions.
--->
-
 ---
 layout: center
 ---
@@ -628,6 +623,29 @@ const contactLink = document.querySelector('a[href="#contact"]');
 
 ---
 
+# querySelector Syntax Guide
+
+| Selector Type | Syntax | Example |
+|---------------|--------|---------|
+| **ID** | `#idName` | `document.querySelector("#header")` |
+| **Class** | `.className` | `document.querySelector(".hero")` |
+| **Tag** | `tagName` | `document.querySelector("button")` |
+| **Attribute** | `[attribute]` | `document.querySelector('[type="email"]')` |
+| **Multiple classes** | `.class1.class2` | `document.querySelector(".card.active")` |
+| **Nested** | `parent child` | `document.querySelector(".hero h1")` |
+| **Direct child** | `parent > child` | `document.querySelector(".nav > li")` |
+```js
+// Examples in action
+const btn = document.querySelector("#submitBtn");        // by ID
+const hero = document.querySelector(".hero");            // by class
+const input = document.querySelector('input[name="email"]'); // by attribute
+const title = document.querySelector(".hero-content h1"); // nested
+```
+
+</v-click>
+
+---
+
 # Updating Content
 
 ```js
@@ -998,6 +1016,51 @@ You've learned:
 **Your portfolio is now interactive!**
 
 ---
+
+# Further Topics to Explore
+
+<v-clicks>
+
+**Intermediate JavaScript:**
+- **Arrow Functions** — shorter function syntax: `() => {}`
+- **Array Methods** — `map()`, `filter()`, `reduce()` for transforming data
+- **Template Literals** — cleaner string concatenation with backticks
+- **Destructuring** — extract values from objects and arrays easily
+- **Async/await** — handle asynchronous operations cleanly
+
+</v-clicks>
+
+---
+
+# More Topics to Explore
+
+<v-clicks>
+
+**DOM & Browser APIs:**
+- **LocalStorage** — save data in the browser
+- **Fetch API** — get data from external APIs
+- **Forms** — validate and submit form data
+- **Animations** — CSS animations triggered by JavaScript
+- **Intersection Observer** — detect when elements scroll into view
+
+</v-clicks>
+
+---
+
+# More Topics to Explore (cont.)
+
+<v-clicks>
+
+**Frameworks & Tools:**
+- **React** — component-based UI library
+- **Vue** — progressive JavaScript framework
+- **Tailwind CSS** — utility-first CSS framework
+- **Git & GitHub** — version control and collaboration
+- **Build Tools** — Vite, Webpack for modern development
+
+</v-clicks>
+
+---
 layout: center
 class: text-center
 ---
@@ -1007,6 +1070,8 @@ class: text-center
 Keep building! Try adding:
 - Show/hide sections
 - Smooth scroll navigation
+- Form validation
+- Dynamic content loading
 
 <br>
 
