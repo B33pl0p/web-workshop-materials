@@ -1,0 +1,70 @@
+{
+  "hash": "34846331",
+  "configHash": "38d73458",
+  "lockfileHash": "50b6ccdf",
+  "browserHash": "6d2a79c8",
+  "optimized": {
+    "@slidev/cli > @slidev/client > @typescript/ata": {
+      "src": "../../node_modules/@typescript/ata/dist/index.js",
+      "file": "@slidev_cli_n_@slidev_client_n_@typescript_ata.js",
+      "fileHash": "c101892a",
+      "needsInterop": false
+    },
+    "@slidev/cli > @slidev/client > ansis": {
+      "src": "../../node_modules/ansis/index.mjs",
+      "file": "@slidev_cli_n_@slidev_client_n_ansis.js",
+      "fileHash": "f0adf004",
+      "needsInterop": false
+    },
+    "@slidev/cli > @slidev/client > file-saver": {
+      "src": "../../node_modules/file-saver/dist/FileSaver.min.js",
+      "file": "@slidev_cli_n_@slidev_client_n_file-saver.js",
+      "fileHash": "040f8ac6",
+      "needsInterop": true
+    },
+    "@slidev/cli > @slidev/client > lz-string": {
+      "src": "../../node_modules/lz-string/libs/lz-string.js",
+      "file": "@slidev_cli_n_@slidev_client_n_lz-string.js",
+      "fileHash": "f12714d1",
+      "needsInterop": true
+    },
+    "@slidev/cli > @slidev/client > pptxgenjs": {
+      "src": "../../node_modules/pptxgenjs/dist/pptxgen.es.js",
+      "file": "@slidev_cli_n_@slidev_client_n_pptxgenjs.js",
+      "fileHash": "4aacca07",
+      "needsInterop": false
+    },
+    "@slidev/cli > @slidev/client > recordrtc": {
+      "src": "../../node_modules/recordrtc/RecordRTC.js",
+      "file": "@slidev_cli_n_@slidev_client_n_recordrtc.js",
+      "fileHash": "ff2e8b3c",
+      "needsInterop": true
+    },
+    "@slidev/cli > @slidev/client > typescript": {
+      "src": "../../node_modules/typescript/lib/typescript.js",
+      "file": "@slidev_cli_n_@slidev_client_n_typescript.js",
+      "fileHash": "b255c5c1",
+      "needsInterop": true
+    },
+    "@slidev/cli > @slidev/client > yaml": {
+      "src": "../../node_modules/yaml/browser/index.js",
+      "file": "@slidev_cli_n_@slidev_client_n_yaml.js",
+      "fileHash": "7a8e0d28",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "browser-external_node_fs-1r4oGWdC": {
+      "file": "browser-external_node_fs-1r4oGWdC.js",
+      "isDynamicEntry": true
+    },
+    "browser-external_node_https-BQuK_z-u": {
+      "file": "browser-external_node_https-BQuK_z-u.js",
+      "isDynamicEntry": true
+    },
+    "chunk-B4lejLz5": {
+      "file": "chunk-B4lejLz5.js",
+      "isDynamicEntry": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "day4-slides",
+  "version": "1.0.0",
+  "description": "Slidev deck for Day 4: Backend, Cloud, and Deployment",
+  "scripts": {
+    "dev": "slidev slides.md",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.15.2",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}
